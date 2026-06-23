@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+  <body>
+    <header>Signup</header>
+    <form onsubmit = "return myFunction(event)">
+      <label for="fname"></label>
+      <input type="text" id="fname" name="fname" placeholder="Full Name" style="margin-bottom: 10px;"/>
+      <br />
+      <label for="email"></label>
+      <input 
+      type="email" 
+      id="email" 
+      name="email" 
+      placeholder="Email" 
+      onchange="isValidEmail(this.value)"
+      />
+      <br />
+      <div id="email-error"></div>
+      <br />
+      <label for="password"></label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+      />
+      <br/>
+      <div id="password-error"></div>
+      <br />
+      <label for="confirm-password"></label>
+      <input
+        type="password"
+        id="confirm-password"
+        name="confirm-password"
+        placeholder="Confirm Password"
+        style="margin-bottom: 10px;"
+      />
+      <br />
+      <label type="Date of Birth"></label>
+      <input type="text" id="dob" name="dob" placeholder="DD/MM/YYYY" />
+
+      <div class="secondary"></div>
+      <div class="radio-container">
+        <input type="radio" id="student" name="role" value="student" required />
+        <label for="student">Student</label>
+      </div>
+      <div class="radio-container">
+        <input type="radio" id="Employee" name="role" value="Employee" required />
+        <label for="Employee">Employee</label>
+      </div>
+      <div>
+        <input type="checkbox" id="terms" name="terms" value="agree" required />
+        <label for="terms">I agree to all the terms and conditions</label>
+      </div>
+
+      <div id="Confirmation"></div>
+      <button type="submit">Signup</button>
+    </div>
+    </form>
+    <dialog id="submitModal">
+        <h4>Are you sure you want to submit?</h4>
+        <button type="submit" onclick="submitform()">OK</button>
+        <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+    </dialog>
+    <footer>
+      <hr>   
+    <div style="text-align: center; color: #888;">
+        <p>&copy; 2026 YourCompanyName. All rights reserved.</p>
+        <nav>
+            <a href="/privacy" style="color: #aaa;">Privacy Policy</a> | 
+            <a href="/terms" style="color: #aaa;">Terms of Service</a> | 
+            <a href="/contact" style="color: #aaa;">Contact Support</a>
+        </nav>
+    </div>
+    </footer>
+    <script src="signup.js"></script>
+  </body>
+</html>
